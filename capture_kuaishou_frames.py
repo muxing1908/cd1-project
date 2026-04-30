@@ -1,9 +1,9 @@
 import time
-import pyautogui
+
+from script_helpers import save_screenshot
 
 for i in range(1, 5):
-    img = pyautogui.screenshot()
-    img.save(fr"D:\cd 1\kuaishou_frame_{i}.png")
+    save_screenshot(f"kuaishou_frame_{i}.png")
     time.sleep(1.5)
 
 print("saved")

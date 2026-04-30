@@ -1,9 +1,9 @@
-import pyautogui
 import time
 
-# Minimize the foreground Codex window so Edge is unobstructed.
+import pyautogui
+
+from script_helpers import save_screenshot
+
 pyautogui.click(884, 194)
 time.sleep(1)
-img = pyautogui.screenshot()
-img.save(r"D:\cd 1\edge_workspace_ready.png")
-print("saved")
+save_screenshot("edge_workspace_ready.png")

@@ -1,9 +1,9 @@
-import pyautogui
 import time
 
-# Click the Haimeng window icon on the taskbar.
+import pyautogui
+
+from script_helpers import save_screenshot
+
 pyautogui.click(1085, 754)
 time.sleep(2)
-img = pyautogui.screenshot()
-img.save(r"D:\cd 1\after_haimeng_click.png")
-print("saved")
+save_screenshot("after_haimeng_click.png")

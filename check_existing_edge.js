@@ -1,8 +1,16 @@
 const { chromium } = require('playwright');
+const fs = require('fs');
+const path = require('path');
+
+const projectRoot = __dirname;
+const edgeUserDataDir = path.join(process.env.LOCALAPPDATA || '', 'Microsoft', 'Edge', 'User Data');
+const screenshotsDir = path.join(projectRoot, 'assets', 'screenshots');
+const screenshotPath = path.join(screenshotsDir, 'haimeng-existing-edge.png');
+
+fs.mkdirSync(screenshotsDir, { recursive: true });
 
 async function main() {
-  const userDataDir = 'C:/Users/Administrator/AppData/Local/Microsoft/Edge/User Data';
-  const context = await chromium.launchPersistentContext(userDataDir, {
+  const context = await chromium.launchPersistentContext(edgeUserDataDir, {
     channel: 'msedge',
     headless: false,
     args: ['--profile-directory=Default'],
@@ -21,7 +29,7 @@ async function main() {
   }));
 
   console.log(JSON.stringify(state, null, 2));
-  await page.screenshot({ path: 'D:/cd 1/haimeng-existing-edge.png', fullPage: true });
+  await page.screenshot({ path: screenshotPath, fullPage: true });
   await page.waitForTimeout(5000);
   await context.close();
 }

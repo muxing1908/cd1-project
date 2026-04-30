@@ -1,9 +1,9 @@
-import pyautogui
 import time
 
-# Click "使用 Google 账号登录"
+import pyautogui
+
+from script_helpers import save_screenshot
+
 pyautogui.click(1048, 532)
 time.sleep(8)
-img = pyautogui.screenshot()
-img.save(r"D:\cd 1\after_google_login_click.png")
-print("saved")
+save_screenshot("after_google_login_click.png")

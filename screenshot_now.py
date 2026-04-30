@@ -1,5 +1,3 @@
-import pyautogui
+from script_helpers import save_screenshot
 
-img = pyautogui.screenshot()
-img.save(r"D:\cd 1\now.png")
-print("saved")
+save_screenshot("now.png")

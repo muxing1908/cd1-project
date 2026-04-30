@@ -1,7 +1,9 @@
-import pyautogui
 import time
 
-# Use the currently open file dialog to upload the exact user-provided path.
+import pyautogui
+
+from script_helpers import save_screenshot
+
 pyautogui.click(298, 337)
 time.sleep(0.3)
 pyautogui.hotkey("ctrl", "a")
@@ -11,6 +13,4 @@ time.sleep(0.3)
 pyautogui.press("enter")
 time.sleep(10)
 
-img = pyautogui.screenshot()
-img.save(r"D:\cd 1\upload_exact_user_path_result.png")
-print("saved")
+save_screenshot("upload_exact_user_path_result.png")

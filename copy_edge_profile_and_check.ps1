@@ -1,5 +1,6 @@
-$sourceRoot = "C:\Users\Administrator\AppData\Local\Microsoft\Edge\User Data"
-$targetRoot = "D:\cd 1\edge-profile-copy"
+$projectRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
+$sourceRoot = Join-Path $env:LOCALAPPDATA "Microsoft\Edge\User Data"
+$targetRoot = Join-Path $projectRoot "edge-profile-copy"
 
 if (Test-Path $targetRoot) {
   Remove-Item -LiteralPath $targetRoot -Recurse -Force

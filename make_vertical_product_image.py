@@ -1,19 +1,19 @@
 from PIL import Image, ImageFilter, ImageOps, ImageDraw
 
-src = r"C:\Users\Administrator\Pictures\宠物玩具带货\蝴蝶逗猫棒\产品原图\微信图片_20260416111730_42_6.jpg"
-out = r"C:\Users\Administrator\Pictures\宠物玩具带货\蝴蝶逗猫棒\产品原图\微信图片_20260416111730_42_6_9x16.jpg"
+from project_config import PREPARED_PRODUCT_IMAGE_PATH, SOURCE_PRODUCT_IMAGE_PATH
+
+src = SOURCE_PRODUCT_IMAGE_PATH
+out = PREPARED_PRODUCT_IMAGE_PATH
 
 target_w, target_h = 1080, 1920
 
 img = Image.open(src).convert("RGB")
 
-# Soft blurred background using a cover crop of the original product image.
 bg = ImageOps.fit(img, (target_w, target_h), method=Image.Resampling.LANCZOS)
 bg = bg.filter(ImageFilter.GaussianBlur(30))
 overlay = Image.new("RGBA", (target_w, target_h), (255, 245, 248, 170))
 bg = Image.alpha_composite(bg.convert("RGBA"), overlay)
 
-# Main product layer with generous whitespace for ad generation tools.
 product = img.copy()
 max_w = int(target_w * 0.78)
 max_h = int(target_h * 0.72)
